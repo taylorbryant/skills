@@ -1,0 +1,4 @@
+interface:
+  display_name: "Talk to Fable"
+  short_description: "Converse with Claude Fable through Claude Code"
+  default_prompt: "Use $talk-to-fable to discuss this with Fable, ask useful follow-up questions, and bring back the conclusions."
