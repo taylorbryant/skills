@@ -3,146 +3,87 @@ name: write-user-docs
 description: Write, revise, and review user-facing documentation for software libraries, frameworks, APIs, CLIs, CMS products, and developer tools. Use for READMEs, guides, tutorials, reference documentation, troubleshooting pages, public changelogs, release notes, and documentation copy.
 ---
 
-# Write User Docs
+# Write user docs
 
-Write for the person using the software. Explain observable behavior, decisions, and tasks without narrating the implementation or documentation work.
+Good documentation reads like a knowledgeable colleague explaining the software to someone who's about to use it. Readers want to know what something does, why they'd want it and how to use it, usually in that order. This skill is about writing that way, and about making sure what you write is true.
 
-## Establish context
+If the repository has its own documentation rules or an approved example page, those come first.
 
-Before writing or reviewing:
+## Explain before you instruct
 
-1. Read applicable repository instructions, including `AGENTS.md` and `CONTRIBUTING.md`.
-2. Read nearby documentation to learn its terminology, structure, and voice.
-3. Establish the version the documentation targets. Do not present unreleased behavior as available in a released version.
-4. Inspect the implementation, tests, schemas, or generated API surface for that version as needed to verify technical claims.
-5. Follow repository-specific conventions over this skill.
+This is where documentation written by agents most often goes wrong. It turns into a string of short commands. Each one may be correct, but the reader is left to work out why it matters and how it connects to the last one.
 
-Do not infer public behavior from names alone. When implementation, tests, and declared public contracts disagree, investigate the discrepancy instead of silently choosing one. Do not turn a possible bug into a documented guarantee. If the conflict remains unresolved, flag it in the handoff and avoid asserting the disputed claim as fact.
+Start with what the software does and why, then say what to do. Give the reason along with the instruction, because a reader who knows the reason can adapt it to their own case. Join related ideas with words like "because", "so" and "if". Speak to the reader as "you", and name the product when it's the one doing the work.
 
-## Classify the audience
+Here's the same advice written both ways:
 
-Treat these artifacts as user-facing unless repository instructions say otherwise:
+> **Only commands:** For a project summary, include the workspace and project in the key. If the result also varies by permissions, separate those variants or cache only the common data and authorize every read. Apply a bounded lifetime.
 
-- READMEs and documentation-site content
-- Tutorials, how-to guides, examples, and quickstarts
-- API and configuration reference
-- Troubleshooting pages and migration guides
-- Public changelogs and release notes
+> **Explained:** Everyone who asks for the same key gets the same cached value, so the key needs to include anything that changes the result. For a project summary, that's usually the workspace and the project. If some people can see more than others, you can cache a separate copy for each role, or cache only what everyone can see and check permissions on each read. Cached values stay until you delete them, so set `ttlSeconds` if you want one to expire on its own.
 
-Treat contribution guides, architecture documents, architecture decision records, implementation plans, design proposals, pull request descriptions, and internal notes as maintainer-facing.
+The second version is longer because it includes the reasons. Extra words that don't help the reader, such as hype or a sentence that repeats the heading, should still go.
 
-For an ambiguous artifact, infer the audience from its location, surrounding content, and stated purpose. Ask only when the distinction would materially change the result.
+Direct commands work well for steps that someone follows in order, like installing a package. Put any condition before the action it applies to, so nobody runs a command and then finds out it wasn't meant for them. Outside of steps, use commands sparingly.
 
-## Center the reader's task
+## Organize the page
 
-Define the intended reader and the outcome they need. For substantial new pages, identify the content type and a one-sentence, verb-driven goal before drafting. Do not force a planning ceremony onto a small edit.
+**Open with what the thing is and when someone would use it.** A scenario such as "A user marks a todo complete" makes a good example later on, but as an opening it leaves the reader guessing what the page is about.
 
-Use these content types as guides:
+**Use the words people search for in titles and headings.** Name a reference or concept page after its topic, so "Authentication" rather than "Identify the caller". Name a how-to guide after its task, such as "Send an email". Headings work the same way: "Choosing a key" tells the reader what's in the section, while "Write the invalidation rule first" is advice that belongs in the text.
 
-- **Tutorial**: teach through a complete, predictable learning path
-- **How-to**: help a reader complete a specific task
-- **Reference**: document a public surface precisely and completely
-- **Concept**: explain a model the reader needs to reason about the product
-- **Troubleshooting**: connect symptoms to causes, checks, and fixes
-- **Migration**: explain user-visible changes and the actions required to adopt them
+**Put the common case first.** Options, limits and edge cases can follow once the reader has something working. Tables suit anything people look up, such as settings and their defaults.
 
-Make each sentence help the reader understand, decide, configure, use, debug, migrate, or verify something. Remove it or move it to a maintainer-facing artifact otherwise.
+**Keep testing advice in one place.** If a page has advice on testing, give it a section with a test the reader can run. When instructions to verify, repeat or simulate things are spread through a page, it starts to read like a checklist.
 
-## Prevent maintainer-language leakage
+It also helps to know what kind of page you're writing. A tutorial teaches through one complete path, and a how-to guide solves one problem. Reference covers a public API precisely and completely, while a concept page explains how to think about something. Troubleshooting goes from symptom to cause to fix, and a migration guide covers what changed and what the reader has to do about it.
 
-Do not put the following in user-facing prose unless it changes how users interact with the product:
+## Write for users, not maintainers
 
-- Refactoring history or reasons a change was convenient to implement
-- Internal architecture, abstraction boundaries, or source-tree organization
-- Test coverage, fixture design, or build-system details
-- Commentary about the current editing task, review process, or generated output
-- Team coordination, roadmap reasoning, or repository consistency for its own sake
-- Claims framed around what "we added," "we changed," or "the implementation now does"
+READMEs, documentation sites, tutorials, API reference, public changelogs and release notes are for users. Contribution guides, architecture decision records, design proposals and pull request descriptions are for maintainers, so most of this section doesn't apply to them.
 
-Keep internal details when they explain public semantics, performance, security, compatibility, extension points, operational behavior, or necessary debugging steps. State the user-visible consequence first.
+Users care about what the software does for them. Leave out refactoring history, test coverage, the source layout and anything about the editing task itself, unless it changes how someone uses the product. A framework is a special case, because the structure that users build on is part of the product and needs explaining.
 
-Translate internal framing into user-facing framing:
+When an internal detail does matter, lead with what the user will notice:
 
-| Internal framing | User-facing framing |
+| Written for maintainers | Written for users |
 | --- | --- |
-| "We added a helper that wraps the adapter." | "Use the helper to configure the adapter." |
-| "This abstraction lets us share validation." | Describe when validation runs and what errors users receive. |
-| "The implementation now caches schemas." | Describe the observable caching behavior, if any. |
-| "Tests cover malformed configuration." | Describe the validation guarantee and resulting error. |
-| "The refactor makes future providers easier to add." | Omit it until users can select another provider. |
+| We added a helper that wraps the adapter. | The helper sets up the adapter for you, so you only need to pass a URL. |
+| The implementation now caches schemas. | Schemas are cached after the first request, so restart the server to pick up a change. |
+| Tests cover malformed configuration. | If a setting is invalid, startup fails with an error that names it. |
+| The refactor makes future providers easier to add. | Leave this out until users can choose another provider. |
 
-Put implementation notes and editing rationale in the final handoff, pull request description, or an appropriate maintainer document.
+Your readers also haven't seen earlier versions of the page or the conversation behind it, and that includes new contributors reading a maintainer guide. Words like "now", "still" and "no longer" often hint at a history they don't know. "BlockNote remains the editor" is clearer as "The page editor uses BlockNote". Those comparisons are useful in changelogs, release notes and migration guides, where the history is the point.
 
-## Write clear product documentation
+## Get the facts right
 
-- Lead with the outcome or concept the reader came to learn.
-- Use reader-shaped titles and descriptive headings. Prefer the reader's task over an internal feature or component name when the page is task-oriented.
-- Address the reader directly when they act. Use imperative verbs for procedures and present tense for current behavior.
-- Prefer concrete subjects and actions. Name the actor when passive construction obscures responsibility.
-- Replace `easy`, `simple`, `quick`, and `just` with concrete information such as the number of steps, defaults involved, or prerequisites.
-- Replace unsupported generalizations with verified specifics, or remove the claim. Preserve meaningful uncertainty, including qualifiers such as `typically` or `most` when supported, and explain the conditions when known. Never invent precision.
-- Keep one main idea per paragraph. Use lists for genuinely list-shaped information, not merely to shorten prose.
-- Define unfamiliar terms and acronyms when the intended reader is likely to need them. Avoid unnecessary link density.
-- Use descriptive link text that names the destination.
-- Preserve the project's established voice unless the user requests a broader rewrite.
+Find out which version the documentation covers, then check each claim against that version's code, tests or schemas. A name alone isn't enough evidence of what something does. If the code, tests and public contract disagree, look into it. When you can't settle it, leave the claim out of the page and mention the conflict in your handoff.
 
-## Make instructions easy to parse
+Be as certain as the evidence allows. Keep qualifiers like "usually" when they're true, and say when the exceptions apply if you know. Specific facts are more useful than words like "easy", "simple" or "just", so describe the number of steps or the defaults instead.
 
-- Put applicable conditions and context before the action they govern.
-- Put the common path before exceptions and optional branches.
-- Give the reader one decision or meaningful action per procedural step. Combine tightly coupled actions only when separating them would make the procedure harder to follow.
-- Keep modifiers such as `only` and `not` next to the words they modify.
-- Make every pronoun point to one unmistakable noun. Repeat the noun when needed.
-- Use one public name for each concept, action, option, and component. Prefer the real public identifier over a synonym.
+Use one name for each concept throughout, and prefer the real identifier from the code. Define terms your reader may not know, and write link text that says where the link goes.
 
-## Write useful code examples
+### Code examples
 
-- Use the repository's preferred language, package manager, formatting, and documentation components.
-- Make examples minimal enough to understand and complete enough to use.
-- Add a language identifier to every fenced code block.
-- Explain what each example demonstrates and what result to expect.
-- Keep required setup close to the example. Do not hide a necessary step in a distant sample project.
-- Use conspicuously fake, descriptive placeholders that readers can replace safely.
-- Run examples or the repository's documentation checks when practical. Otherwise state what was not verified in the handoff, not in the documentation.
+Many readers copy the code before they read the text, so an example has to be safe to use as it is. Make sure it follows the page's own advice. If the text says to include the tenant in a cache key, the code needs to include it too.
 
-## Revise with restraint
+Keep examples small, but include the setup they need and say what the reader should see. Use the repository's language, package manager and formatting, label each code block with its language, and choose placeholders that are obviously fake. Run the examples when you can. If you can't, say so in your handoff rather than on the page.
 
-Preserve accurate content, intentional terminology, and the author's voice. Do not churn prose merely to enforce a personal preference.
+## Revising existing docs
 
-Prioritize revisions in this order:
+A request to improve the writing isn't a request to change the facts. Rewrites tend to lose definitions, limits, defaults, warnings and links without anyone noticing, so compare the old and new versions before you finish. If you removed something on purpose, say so in your handoff.
 
-1. Technical accuracy and safe instructions
-2. Reader goal, prerequisites, and completeness
-3. Separation of user-facing and maintainer-facing information
-4. Clarity, structure, and navigation
-5. Repository style and typography
+Match the voice that's already there unless the voice is what you've been asked to fix, and leave sentences alone if they already work. Accuracy and safety matter most, followed by whether the reader can reach their goal, then clarity, then style.
 
-Apply sentence-length, paragraph-length, punctuation, and similar style preferences with judgment. Do not create choppy prose to satisfy a mechanical limit.
+If you've been asked only for a review, don't edit the files. Group your findings by file with `path:line` references, and put errors and confusing passages ahead of small style preferences.
 
-## Finish the task
+## Before you finish
 
-For writing or revision requests, make the requested edits and summarize material documentation decisions in the handoff.
+Read a few paragraphs from the middle of each page as if you were saying them to a colleague. Introductions usually get the most care, so problems tend to hide further down.
 
-For review-only requests, do not edit files. Group actionable findings by file and use `path:line` locations. Explain a rule only when the fix is not obvious. Prioritize correctness and audience problems over low-value stylistic preferences.
+- Does it sound like someone explaining, or like a list of orders? If several sentences in a row tell the reader to do something and they aren't steps, rewrite them.
+- Can a new reader tell from the first paragraph what this is and when they'd use it?
+- Would the title and headings match what someone would search for?
+- Have you checked the commands, names, defaults and claims against the right version?
+- Did everything worth keeping survive the rewrite?
 
-### Read without project history
-
-For READMEs, guides, and current architecture docs, reread changed prose as someone who has not seen previous versions, related PRs, or the conversation. Apply this pass to maintainer-facing guides too; new contributors may lack that history.
-
-Review words such as `now`, `still`, `remains`, `continues`, and `no longer`. When they imply an unexplained previous state, describe the current behavior directly:
-
-- "BlockNote remains the editor." → "The page editor uses BlockNote."
-- "Database saves still write full snapshots." → "Each database save writes a full snapshot."
-
-Treat these words as review cues, not banned words. Preserve meaningful runtime behavior such as "Edits remain available while offline." Keep comparisons when readers need them for migration, compatibility, or release notes, and make the relevant versions or conditions explicit.
-
-### Final checks
-
-Before finishing, check:
-
-- Does the page tell the intended reader what they can do and how to do it?
-- Are internal details included only when they explain a user-visible consequence?
-- Are commands, identifiers, defaults, and behavioral claims verified for the target version, with unresolved conflicts reported in the handoff?
-- Does each procedure put applicable context before the action and keep one reader decision per step?
-- Can every pronoun and modifier be read only one way? Does each thing keep the same public name?
-- Do examples include the setup and expected result needed to use them?
+In your handoff, summarize the main changes, anything you removed and anything you couldn't verify.
