@@ -9,6 +9,14 @@ Good documentation reads like a knowledgeable colleague explaining the software 
 
 If the repository has its own documentation rules or an approved example page, those come first.
 
+Use this skill as guidance for your own judgment. A page can follow every rule here and still read badly, and how much you rewrote says nothing about whether it got better.
+
+## Know your reader
+
+Before you draft, work out what your readers already know, what may be new to them and what they want to get done. An experienced developer may never have heard of an outbox, so explain what one is and why they'd want it before you show how to configure it.
+
+This is easy to miss when you know the project well, because its terms no longer stand out to you as terms.
+
 ## Explain before you instruct
 
 This is where documentation written by agents most often goes wrong. It turns into a string of short commands. Each one may be correct, but the reader is left to work out why it matters and how it connects to the last one.
@@ -23,7 +31,7 @@ Here's the same advice written both ways:
 
 The second version is longer because it includes the reasons. Extra words that don't help the reader, such as hype or a sentence that repeats the heading, should still go.
 
-Direct commands work well for steps that someone follows in order, like installing a package. Put any condition before the action it applies to, so nobody runs a command and then finds out it wasn't meant for them. Outside of steps, use commands sparingly.
+Direct commands are the clearest way to write steps, prerequisites and warnings. "Install Python 3.12 first" doesn't need to be softened into a description. Put any condition before the action it applies to, so nobody runs a command and then finds out it wasn't meant for them. The problem is commands without reasons, so when you're explaining something, don't leave the reader with only a list of things to do.
 
 ## Organize the page
 
@@ -34,6 +42,8 @@ Direct commands work well for steps that someone follows in order, like installi
 **Put the common case first.** Options, limits and edge cases can follow once the reader has something working. Tables suit anything people look up, such as settings and their defaults.
 
 **Keep testing advice in one place.** If a page has advice on testing, give it a section with a test the reader can run. When instructions to verify, repeat or simulate things are spread through a page, it starts to read like a checklist.
+
+Checkpoints in a tutorial are different. Telling someone what they should see after a step lets them know it worked, so keep those next to the step.
 
 It also helps to know what kind of page you're writing. A tutorial teaches through one complete path, and a how-to guide solves one problem. Reference covers a public API precisely and completely, while a concept page explains how to think about something. Troubleshooting goes from symptom to cause to fix, and a migration guide covers what changed and what the reader has to do about it.
 
@@ -70,7 +80,7 @@ Keep examples small, but include the setup they need and say what the reader sho
 
 ## Revising existing docs
 
-A request to improve the writing isn't a request to change the facts. Rewrites tend to lose definitions, limits, defaults, warnings and links without anyone noticing, so compare the old and new versions before you finish. If you removed something on purpose, say so in your handoff.
+A request to improve the writing isn't a request to change the facts. Rewrites tend to lose explanations, definitions, limits, defaults, warnings and links without anyone noticing, so compare the old and new versions before you finish. If a passage got shorter, check that the reasons are still there. If you removed something on purpose, say so in your handoff.
 
 Match the voice that's already there unless the voice is what you've been asked to fix, and leave sentences alone if they already work. Accuracy and safety matter most, followed by whether the reader can reach their goal, then clarity, then style.
 
@@ -85,5 +95,7 @@ Read a few paragraphs from the middle of each page as if you were saying them to
 - Would the title and headings match what someone would search for?
 - Have you checked the commands, names, defaults and claims against the right version?
 - Did everything worth keeping survive the rewrite?
+
+It's hard to answer these about your own writing. If you can, give the page to an agent that hasn't worked on it and has no other context. Ask it what the feature does, why someone would use it and how to get started, then rewrite anything it gets wrong or can't answer.
 
 In your handoff, summarize the main changes, anything you removed and anything you couldn't verify.
